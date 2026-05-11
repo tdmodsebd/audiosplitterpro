@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Splitter Pro</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; padding: 20px; }
+        .container { background: #1e1e1e; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 500px; }
+        h1 { text-align: center; color: #00d1b2; }
+        .upload-area { border: 2px dashed #444; padding: 20px; text-align: center; margin-bottom: 20px; cursor: pointer; }
+        .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .btn-check { background: #333; padding: 10px; border-radius: 5px; cursor: pointer; border: 1px solid #444; text-align: center; }
+        .btn-check.active { background: #00d1b2; color: #000; font-weight: bold; }
+        .action-btn { width: 100%; padding: 15px; background: #00d1b2; border: none; border-radius: 5px; color: #000; font-weight: bold; margin-top: 20px; cursor: pointer; font-size: 16px; }
+        #status { margin-top: 15px; text-align: center; color: #aaa; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Audio Splitter</h1>
+    
+    <div class="upload-area" id="dropZone">
+        <p id="fileName">Arraste o arquivo de áudio ou clique aqui</p>
+        <input type="file" id="fileInput" hidden accept="audio/*">
+    </div>
+
+    <p>Selecione o que deseja extrair:</p>
+    <div class="controls">
+        <div class="btn-check" onclick="toggleStem(this, 'instrumental')">Instrumental</div>
+        <div class="btn-check" onclick="toggleStem(this, 'vocals')">Vocal Acapella</div>
+        <div class="btn-check" onclick="toggleStem(this, 'drums')">Bateria</div>
+        <div class="btn-check" onclick="toggleStem(this, 'bass')">Baixo</div>
+        <div class="btn-check" onclick="toggleStem(this, 'guitar')">Guitarra</div>
+        <div class="btn-check" onclick="toggleStem(this, 'piano')">Teclados</div>
+        <div class="btn-check" onclick="toggleStem(this, 'backvocal')">Backing Vocals</div>
+    </div>
+
+    <button class="action-btn" onclick="processAudio()">PROCESSAR E EXTRAIR</button>
+    <div id="status">Aguardando arquivo...</div>
+</div>
+
+<script>
+    let selectedStems = [];
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+
+    dropZone.onclick = () => fileInput.click();
+
+    fileInput.onchange = (e) => {
+        if(e.target.files.length > 0) {
+            document.getElementById('fileName').innerText = e.target.files[0].name;
+            document.getElementById('status').innerText = "Arquivo carregado. Selecione as faixas.";
+        }
+    };
+
+    function toggleStem(el, stem) {
+        el.classList.toggle('active');
+        if (selectedStems.includes(stem)) {
+            selectedStems = selectedStems.filter(s => s !== stem);
+        } else {
+            selectedStems.push(stem);
+        }
+    }
+
+    async function processAudio() {
+        if (fileInput.files.length === 0) {
+            alert("Por favor, selecione um arquivo primeiro.");
+            return;
+        }
+        if (selectedStems.length === 0) {
+            alert("Selecione pelo menos uma faixa para extração.");
+            return;
+        }
+
+        const status = document.getElementById('status');
+        status.innerText = "Processando... Isso pode levar alguns minutos dependendo do tamanho do arquivo.";
+
+        // Aqui entraria a integração com a API (Ex: LALAL.AI ou Spleeter rodando em servidor)
+        // O navegador enviaria o arquivo e as opções escolhidas em 'selectedStems'
+        console.log("Enviando arquivo:", fileInput.files[0].name);
+        console.log("Extraindo faixas:", selectedStems);
+
+        // Simulação de conclusão
+        setTimeout(() => {
+            status.innerHTML = "<span style='color: #00d1b2;'>Pronto! Download iniciado automaticamente.</span>";
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
